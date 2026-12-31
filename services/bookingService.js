@@ -1,9 +1,13 @@
-const Booking = require('../models/booking.Model')
+const Booking = require('../models/booking.Model');
 
 module.exports.create = (bookingData) => {
-  return Booking.create(bookingData)
-}
+  return Booking.create(bookingData);
+};
 
 module.exports.getBookingByEmail = (email) => {
-  return Booking.find({email: email})
-}
+  return Booking.find({ email: email }).sort({ createdAt: -1 });
+};
+
+module.exports.deleteById = (id) => {
+  return Booking.findByIdAndDelete(id);
+};
