@@ -6,7 +6,7 @@ module.exports.create = async (req, res, next) => {
     return res.status(201).json({data: experience})
   } catch (e) {
     console.error(e);
-    return res.status(505).json({message: `Something went wrong. ${e}`})
+    return res.status(500).json({message: `Something went wrong. ${e}`})
   }
 }
 
@@ -16,7 +16,7 @@ module.exports.getExperience = async (req, res, next) => {
     res.status(200).json({data: experience})
   } catch (e) {
     console.error(e)
-    return res.status(505).json({message: `Something went wrong. ${e}`})
+    return res.status(500).json({message: `Something went wrong. ${e}`})
   }
 }
 
@@ -26,6 +26,6 @@ module.exports.getExperienceByIdAndDelete = async(req, res, next) => {
     return res.status(200).json({data: experience})
   } catch (e) {
     console.error(e)
-    return res.status(505).json({message: `Something went wrong. ${e}`})
+    return res.status(500).json({message: `Something went wrong. ${e}`})
   }
 }

@@ -17,7 +17,11 @@ const bookingRouter = require('./routes/booking');
 const app = express();
 
 app.use(logger('dev'));
-app.use(cors())
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : '*',
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
